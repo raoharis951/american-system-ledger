@@ -1,0 +1,6 @@
+{
+  "name": "American System",
+  "description": "A premium, Material Design 3 food expense sharing and smart splitting mobile application, designed for Android phones with complete Play Store ready guidelines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

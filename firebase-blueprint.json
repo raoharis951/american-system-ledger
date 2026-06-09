@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "User account registration and profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uniqueId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "status": { "type": "string" },
+        "joinDate": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "initials": { "type": "string" },
+        "password": { "type": "string" },
+        "phone": { "type": "string" }
+      },
+      "required": ["id", "uniqueId", "name", "email", "role", "status", "joinDate", "avatarColor", "initials"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Dining squad split ledger group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name", "createdAt", "createdBy", "status"]
+    },
+    "GroupMembership": {
+      "title": "GroupMembership",
+      "description": "Mapping from user to group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "groupId": { "type": "string" },
+        "joinDate": { "type": "string" },
+        "exitDate": { "type": "string" },
+        "status": { "type": "string" },
+        "leaveEligibilityStatus": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "groupId", "joinDate", "status", "leaveEligibilityStatus"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "A food expense transaction log inside a group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "payerId": { "type": "string" },
+        "payerName": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "splitMode": { "type": "string" },
+        "presentMembers": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "groupId": { "type": "string" }
+      },
+      "required": ["id", "amount", "category", "payerId", "payerName", "date", "time", "splitMode", "presentMembers", "createdAt", "createdBy"]
+    },
+    "Settlement": {
+      "title": "Settlement",
+      "description": "Record of a manual or greedy split settlement handoff",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fromId": { "type": "string" },
+        "fromName": { "type": "string" },
+        "toId": { "type": "string" },
+        "toName": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "date": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "groupId": { "type": "string" }
+      },
+      "required": ["id", "fromId", "fromName", "toId", "toName", "amount", "status", "date", "createdAt"]
+    },
+    "GroupInvitation": {
+      "title": "GroupInvitation",
+      "description": "Squad join request details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "status": { "type": "string" },
+        "sentDate": { "type": "string" }
+      },
+      "required": ["id", "groupId", "senderId", "receiverId", "status", "sentDate"]
+    },
+    "PaymentConfirmation": {
+      "title": "PaymentConfirmation",
+      "description": "User-submitted payment voucher verification details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fromId": { "type": "string" },
+        "fromName": { "type": "string" },
+        "toId": { "type": "string" },
+        "toName": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "fromId", "fromName", "toId", "toName", "amount", "date", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Security auditing logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "action": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "userId", "userName", "action", "category"]
+    }
+  },
+  "firestore": {
+    "members": {
+      "schema": "Member",
+      "description": "Global register of all members profiles"
+    },
+    "groups": {
+      "schema": "Group",
+      "description": "Global directory of split squads"
+    },
+    "memberships": {
+      "schema": "GroupMembership",
+      "description": "Mappings linking members to active squads"
+    },
+    "expenses": {
+      "schema": "Expense",
+      "description": "Food expense split logs"
+    },
+    "settlements": {
+      "schema": "Settlement",
+      "description": "Debt settlement handshakes"
+    },
+    "invitations": {
+      "schema": "GroupInvitation",
+      "description": "Pending squad member requests"
+    },
+    "paymentConfirmations": {
+      "schema": "PaymentConfirmation",
+      "description": "Settlement confirmation requests"
+    },
+    "auditLogs": {
+      "schema": "AuditLog",
+      "description": "Access tracking details"
+    }
+  }
+}
