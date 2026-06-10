@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Standard baseline utilities - unauthenticated read/write allowed to support local auth simulator
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Members rules
+    match /members/{memberId} {
+      allow read, write: if true;
+    }
+
+    // Groups rules
+    match /groups/{groupId} {
+      allow read, write: if true;
+    }
+
+    // Memberships rules
+    match /memberships/{membershipId} {
+      allow read, write: if true;
+    }
+
+    // Expenses rules
+    match /expenses/{expenseId} {
+      allow read, write: if true;
+    }
+
+    // Settlements rules
+    match /settlements/{settlementId} {
+      allow read, write: if true;
+    }
+
+    // Invitations rules
+    match /invitations/{invitationId} {
+      allow read, write: if true;
+    }
+
+    // Payment Confirmations rules
+    match /paymentConfirmations/{confirmationId} {
+      allow read, write: if true;
+    }
+
+    // Activity logs rules
+    match /activityLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Audit logs rules
+    match /auditLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Historical Settlements rules
+    match /historicalSettlements/{settlementId} {
+      allow read, write: if true;
+    }
+  }
+}
